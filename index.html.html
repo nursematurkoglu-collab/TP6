@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<title>Responsive Grid Layout</title>
+
+<style>
+
+body, html {
+  padding: 0;
+  margin: 0;
+  background: #999;
+  width: 100vw;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+header { background: #feb; }
+article { background: #dd8; }
+nav, aside { background: #ccf; }
+footer { background: #feb; }
+
+header, article, nav, aside, footer {
+  border-radius: 5px;
+  padding: 5px;
+}
+
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+
+  row-gap: 10px;
+  column-gap: 10px;
+
+  padding: 10px;
+
+  grid-template-columns: 1fr;
+
+  grid-template-rows:
+    minmax(60px, auto)
+    minmax(120px, 1fr)
+    minmax(60px, auto)
+    minmax(60px, auto)
+    minmax(60px, auto);
+
+  grid-auto-rows: minmax(60px, auto);
+
+  grid-template-areas:
+    "header"
+    "article"
+    "nav"
+    "aside"
+    "footer";
+
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+header  { grid-area: header; }
+nav     { grid-area: nav; }
+article { grid-area: article; }
+aside   { grid-area: aside; }
+footer  { grid-area: footer; }
+
+header, nav, article, aside, footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@media (min-width: 640px) {
+
+  body {
+
+    grid-template-columns:
+      minmax(150px, 200px)
+      1fr
+      minmax(150px, 200px);
+
+    grid-template-rows:
+      minmax(80px, auto)
+      1fr
+      minmax(80px, auto);
+
+    grid-template-areas:
+      "header  header  header"
+      "nav     article aside"
+      "footer  footer  footer";
+  }
+
+  header {
+    grid-row: 1 / 2;
+    grid-column: 1 / -1; 
+  }
+
+  nav {
+    grid-row: 2 / 3;
+    grid-column: 1 / 2;
+  }
+
+  article {
+    grid-row: 2 / 3;
+    grid-column: 2 / 3;
+  }
+
+  aside {
+    grid-row: 2 / 3;
+    grid-column: 3 / 4;
+  }
+
+  footer {
+    grid-row: 3 / 4;
+    grid-column: 1 / -1; 
+  }
+}
+
+header, footer {
+  text-align: center;
+  font-size: 1.2em;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+article {
+  padding: 10px;
+  font-size: 1.1em;
+  line-height: 1.5;
+}
+
+nav, aside {
+  padding: 10px;
+  font-size: 1em;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>Header</header>
+<nav>Navigation</nav>
+<aside>Aside</aside>
+<article>Article</article>
+<footer>Footer</footer>
+
+</body>
+</html>
